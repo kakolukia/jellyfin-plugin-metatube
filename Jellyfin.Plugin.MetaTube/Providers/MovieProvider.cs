@@ -67,8 +67,7 @@ public class MovieProvider : BaseProvider, IRemoteMetadataProvider<Movie, MovieI
             // Search movies by name (without the stored provider id) and pick the first result.
             var searchInfo = new MovieInfo
             {
-                Name = info.Name,
-                ProviderIds = new Dictionary<string, string>()
+                Name = info.Name
             };
             var firstResult = (await GetSearchResults(searchInfo, cancellationToken)).FirstOrDefault();
             if (firstResult == null)
