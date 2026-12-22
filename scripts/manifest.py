@@ -3,7 +3,6 @@ import hashlib
 import json
 import sys
 from datetime import datetime
-from urllib.request import urlopen
 
 
 def md5sum(filename):
@@ -14,9 +13,9 @@ def md5sum(filename):
 def generate(filename, version):
     return {
         'checksum': md5sum(filename),
-        'changelog': 'Auto Released by Actions',
+        'changelog': 'Fallback to name search when stored MetaTube id lookup fails',
         'targetAbi': '10.9.0.0',
-        'sourceUrl': 'https://github.com/metatube-community/jellyfin-plugin-metatube/releases/download/'
+        'sourceUrl': 'https://github.com/kakolukia/jellyfin-plugin-metatube/releases/download/'
                      f'v{version}/Jellyfin.MetaTube@v{version}.zip',
         'timestamp': datetime.now().strftime('%Y-%m-%dT%H:%M:%SZ'),
         'version': version
@@ -29,10 +28,16 @@ def main():
         .removeprefix('v') \
         .removesuffix('.zip')
 
-    with urlopen('https://raw.githubusercontent.com/metatube-community/jellyfin-plugin-metatube/dist/manifest.json') as f:
-        manifest = json.load(f)
-
-    manifest[0]['versions'].insert(0, generate(filename, version))
+    manifest = [{
+        'guid': '01cc53ec-c415-4108-bbd4-a684a9801a32',
+        'name': 'MetaTube',
+        'description': 'MetaTube Plugin for Jellyfin/Emby (Jellyfin 10.9 fork).',
+        'overview': 'MetaTube Plugin for Jellyfin/Emby (Jellyfin 10.9 fork).',
+        'owner': 'kakolukia',
+        'category': 'Metadata',
+        'imageUrl': 'https://raw.githubusercontent.com/kakolukia/jellyfin-plugin-metatube/jf10.9/Jellyfin.Plugin.MetaTube/thumb.png',
+        'versions': [generate(filename, version)]
+    }]
 
     with open('manifest.json', 'w') as f:
         json.dump(manifest, f, indent=2)
