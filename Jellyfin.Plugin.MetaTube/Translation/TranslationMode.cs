@@ -2,18 +2,17 @@ using System.ComponentModel;
 
 namespace Jellyfin.Plugin.MetaTube.Translation;
 
-[Flags]
 public enum TranslationMode
 {
     [Description("Disabled")]
-    Disabled = 0,
+    Disabled,
 
     [Description("Title")]
-    Title = 1 << 0,
+    Title,
 
     [Description("Summary")]
-    Summary = 1 << 1,
+    Summary,
 
     [Description("Title and Summary")]
-    Both = Title | Summary
+    Both
 }
