@@ -11,7 +11,7 @@ using MediaBrowser.Common.Net;
 
 namespace Jellyfin.Plugin.MetaTube;
 
-public static partial class ApiClient
+public static class ApiClient
 {
     private const string ActorInfoApi = "/v1/actors";
     private const string MovieInfoApi = "/v1/movies";
@@ -22,8 +22,7 @@ public static partial class ApiClient
     private const string BackdropImageApi = "/v1/images/backdrop";
     private const string TranslateApi = "/v1/translate";
 
-    [GeneratedRegex("^https?://", RegexOptions.IgnoreCase)]
-    private static partial Regex ServerUrlRegex();
+    private static readonly Regex ServerUrlRegex = new("^https?://", RegexOptions.IgnoreCase);
 
     private static string ComposeUrl(string path, NameValueCollection nv)
     {
@@ -32,8 +31,8 @@ public static partial class ApiClient
 
         // Require an http(s) scheme.
         var server = Plugin.Instance.Configuration.Server;
-        if (!ServerUrlRegex().IsMatch(server ?? string.Empty))
-            throw new InvalidOperationException($"Server url '{server}' does not match {ServerUrlRegex()}");
+        if (!ServerUrlRegex.IsMatch(server ?? string.Empty))
+            throw new InvalidOperationException($"Server url '{server}' does not match {ServerUrlRegex}");
 
         // Build URL
         var uriBuilder = new UriBuilder(server);
