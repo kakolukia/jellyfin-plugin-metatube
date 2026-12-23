@@ -35,7 +35,7 @@ def generate(filename, version, csproj) -> dict:
         'checksum': md5sum(filename),
         'changelog': 'Auto Released by Actions',
         'targetAbi': f'{get_jellyfin_version(csproj)}.0',
-        'sourceUrl': 'https://github.com/metatube-community/jellyfin-plugin-metatube/releases/download/'
+        'sourceUrl': 'https://github.com/kakolukia/jellyfin-plugin-metatube/releases/download/'
                      f'v{version}/Jellyfin.MetaTube@v{version}.zip',
         'timestamp': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'version': version
@@ -61,6 +61,10 @@ def main() -> None:
                           "../Jellyfin.Plugin.MetaTube/Jellyfin.Plugin.MetaTube.csproj")
 
     manifest = load_manifest()
+    manifest[0]['description'] = 'MetaTube Plugin for Jellyfin/Emby (Jellyfin 12 fork).'
+    manifest[0]['overview'] = 'MetaTube Plugin for Jellyfin/Emby (Jellyfin 12 fork).'
+    manifest[0]['imageUrl'] = ('https://raw.githubusercontent.com/kakolukia/jellyfin-plugin-metatube/'
+                               'main/Jellyfin.Plugin.MetaTube/thumb.png')
     versions = manifest[0]['versions']
 
     if any(v['version'] == version for v in versions):
