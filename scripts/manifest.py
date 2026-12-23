@@ -33,7 +33,8 @@ def get_jellyfin_version(csproj: str) -> str:
 def get_changelog(previous_version=None) -> str:
     try:
         if previous_version:
-            out = subprocess.run(['git', 'log', f'v{previous_version}..HEAD', '--pretty=format:- %s',
+            out = subprocess.run(['git', 'log', '--cherry-pick', '--right-only',
+                                  f'v{previous_version}...HEAD', '--pretty=format:- %s',
                                   '--', 'Jellyfin.Plugin.MetaTube'],
                                  capture_output=True, text=True, check=True).stdout.strip()
             return out or f'No plugin changes since v{previous_version}'
