@@ -30,10 +30,19 @@ def get_jellyfin_version(csproj: str) -> str:
     raise Exception("Jellyfin version not found")
 
 
+def get_changelog() -> str:
+    try:
+        out = subprocess.run(['git', 'log', '-1', '--pretty=%s', '--', 'Jellyfin.Plugin.MetaTube'],
+                             capture_output=True, text=True, check=True)
+        return out.stdout.strip() or 'Auto Released by Actions'
+    except Exception:
+        return 'Auto Released by Actions'
+
+
 def generate(filename, version, csproj) -> dict:
     return {
         'checksum': md5sum(filename),
-        'changelog': 'Auto Released by Actions',
+        'changelog': get_changelog(),
         'targetAbi': f'{get_jellyfin_version(csproj)}.0',
         'sourceUrl': 'https://github.com/kakolukia/jellyfin-plugin-metatube/releases/download/'
                      f'v{version}/Jellyfin.MetaTube@v{version}.zip',
