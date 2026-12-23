@@ -30,19 +30,24 @@ def get_jellyfin_version(csproj: str) -> str:
     raise Exception("Jellyfin version not found")
 
 
-def get_changelog() -> str:
+def get_changelog(previous_version=None) -> str:
     try:
-        out = subprocess.run(['git', 'log', '-1', '--pretty=%s', '--', 'Jellyfin.Plugin.MetaTube'],
-                             capture_output=True, text=True, check=True)
-        return out.stdout.strip() or 'Auto Released by Actions'
+        if previous_version:
+            out = subprocess.run(['git', 'log', f'v{previous_version}..HEAD', '--pretty=format:- %s',
+                                  '--', 'Jellyfin.Plugin.MetaTube'],
+                                 capture_output=True, text=True, check=True).stdout.strip()
+            return out or f'No plugin changes since v{previous_version}'
+        out = subprocess.run(['git', 'log', '-20', '--pretty=format:- %s', '--', 'Jellyfin.Plugin.MetaTube'],
+                             capture_output=True, text=True, check=True).stdout.strip()
+        return out or 'Auto Released by Actions'
     except Exception:
         return 'Auto Released by Actions'
 
 
-def generate(filename, version, csproj) -> dict:
+def generate(filename, version, csproj, previous_version=None) -> dict:
     return {
         'checksum': md5sum(filename),
-        'changelog': get_changelog(),
+        'changelog': get_changelog(previous_version),
         'targetAbi': f'{get_jellyfin_version(csproj)}.0',
         'sourceUrl': 'https://github.com/kakolukia/jellyfin-plugin-metatube/releases/download/'
                      f'v{version}/Jellyfin.MetaTube@v{version}.zip',
@@ -79,7 +84,7 @@ def main() -> None:
     if any(v['version'] == version for v in versions):
         sys.exit(f'Version {version} already exists in manifest')
 
-    versions.insert(0, generate(filename, version, csproj))
+    versions.insert(0, generate(filename, version, csproj, versions[0]['version'] if versions else None))
 
     with open('manifest.json', 'w') as f:
         json.dump(manifest, f, indent=2)
