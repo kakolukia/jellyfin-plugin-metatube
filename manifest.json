@@ -1,0 +1,37 @@
+[
+  {
+    "guid": "01cc53ec-c415-4108-bbd4-a684a9801a32",
+    "name": "MetaTube",
+    "description": "MetaTube Plugin for Jellyfin/Emby (Jellyfin 12 fork).",
+    "overview": "MetaTube Plugin for Jellyfin/Emby (Jellyfin 12 fork).",
+    "owner": "kakolukia",
+    "category": "Metadata",
+    "imageUrl": "https://raw.githubusercontent.com/kakolukia/jellyfin-plugin-metatube/main/Jellyfin.Plugin.MetaTube/thumb.png",
+    "versions": [
+      {
+        "checksum": "a7dc7ace69f5f36014d3fe0fb3613dc9",
+        "changelog": "Auto Released by Actions",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kakolukia/jellyfin-plugin-metatube/releases/download/v2026.1224.354.0/Jellyfin.MetaTube@v2026.1224.354.0.zip",
+        "timestamp": "2026-12-23T19:54:19Z",
+        "version": "2026.1224.354.0"
+      },
+      {
+        "checksum": "36421f4d4061e2271fb6be27390b017c",
+        "changelog": "Auto Released by Actions",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kakolukia/jellyfin-plugin-metatube/releases/download/v2026.1224.311.0/Jellyfin.MetaTube@v2026.1224.311.0.zip",
+        "timestamp": "2026-12-23T19:11:12Z",
+        "version": "2026.1224.311.0"
+      },
+      {
+        "checksum": "412e5226fdea0d7eee8a0abb9a28b679",
+        "changelog": "Fallback to name search when stored MetaTube id lookup fails",
+        "targetAbi": "10.9.0.0",
+        "sourceUrl": "https://github.com/kakolukia/jellyfin-plugin-metatube/releases/download/v2026.1223.429.0/Jellyfin.MetaTube@v2026.1223.429.0.zip",
+        "timestamp": "2026-12-22T20:29:36Z",
+        "version": "2026.1223.429.0"
+      }
+    ]
+  }
+]
